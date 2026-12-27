@@ -6,13 +6,13 @@ This repository is my central collection of hands-on **Wazuh** labs, custom deco
 
 | # | Lab / Use Case | Wazuh Version | Stack / Focus | Blog Post |
 | :--- | :--- | :--- | :--- | :--- |
-| 01 | [Detecting Autonomous AI Attacks (ARTEX / CyberStrikeAI)](labs/01-wazuh-5-aof-detection/) | 5.0 | Custom YAML Decoder, Sigma Rules, Per-Bucket Alerting | [Read on Medium]([https://alisefer.medium.com/detecting-ai-driven-cyberattacks-with-wazuh-5-0-54423f824584]) |
+| 01 | [Detecting Autonomous AI Attacks (ARTEX / CyberStrikeAI)](labs/01-wazuh-5-aof-detection/) | 5.0 | Custom YAML Decoder, Sigma Rules, Per-Bucket Alerting | [Read on Medium](https://alisefer.medium.com/detecting-ai-driven-cyberattacks-with-wazuh-5-0-54423f824584) |
 
 ## About & Contact
 
 Maintained by **Muhammed Ali Sefer** (SOC Team Lead & **Wazuh Ambassador**).
 
-* **LinkedIn:** [https://www.linkedin.com/in/alisefer/]
-* **Medium:** [https://alisefer.medium.com/]
+* **LinkedIn:** https://www.linkedin.com/in/alisefer/
+* **Medium:** https://alisefer.medium.com
 
 > **Disclaimer:** All rules, configurations, and simulation scripts in this repository are strictly for defensive engineering and authorized lab environments.
