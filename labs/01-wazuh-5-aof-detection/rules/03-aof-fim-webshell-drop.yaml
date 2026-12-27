@@ -1,0 +1,40 @@
+metadata:
+  title: Potential AOF WebShell or Malicious Script Drop in Web Root
+  author: Muhammed Ali Sefer
+  description: Detects creation or modification of executable scripts, WebShells, or hidden files inside /var/www/html via Wazuh FIM while excluding virtual environment cache.
+  supports:
+    - linux
+logsource:
+  product: aof-endpoint-telemetry
+level: high
+status: experimental
+enabled: true
+tags:
+  - attack.persistence
+  - attack.t1505.003
+detection:
+  selection_action:
+    event.action:
+      - 'created'
+      - 'modified'
+  selection_webroot:
+    file.path|startswith: '/var/www/html/'
+  selection_extensions:
+    file.path|endswith:
+      - '.php'
+      - '.phtml'
+      - '.phar'
+      - '.py'
+      - '.sh'
+      - '.jsp'
+      - '.jspx'
+      - '.cgi'
+      - '.pl'
+      - '.elf'
+      - '.htaccess'
+  filter_venv_and_cache:
+    file.path|contains:
+      - '/var/www/html/venv/'
+      - '__pycache__'
+      - '.pyc'
+  condition: selection_action and selection_webroot and selection_extensions and not filter_venv_and_cache

@@ -1,0 +1,28 @@
+name: "decoder/nginx-aof-json/0"
+metadata:
+  author: "Muhammed Ali Sefer"
+  date: "2026-12-27"
+  description: "Decoder for custom wcs_json Nginx access logs used in AOF detection."
+  documentation: ""
+  modified: "2026-12-27"
+  references:
+    - "https://nginx.org/en/docs/"
+  supports: []
+  title: "Custom Nginx JSON Access Log Decoder (AOF)"
+parse|event.original:
+  - "<_tmp_json/json>"
+normalize:
+  - check: "exists($_tmp_json.url_path) AND exists($_tmp_json.source_ip)"
+    map:
+      - event.category: "array_append(web)"
+      - event.type: "array_append(access)"
+      - event.dataset: "nginx.access"
+      - event.kind: "event"
+      - service.type: "nginx"
+      - source.ip: "$_tmp_json.source_ip"
+      - http.request.method: "$_tmp_json.http_method"
+      - url.path: "$_tmp_json.url_path"
+      - http.response.status_code: "$_tmp_json.status_code"
+      - user_agent.original: "$_tmp_json.user_agent"
+      - http.response.body.bytes: "$_tmp_json.bytes_sent"
+      - _tmp_json: "delete()"

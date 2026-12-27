@@ -1,0 +1,62 @@
+metadata:
+  title: AOF Web Reconnaissance, Secret Harvesting and Inline RCE Attempt
+  author: Muhammed Ali Sefer
+  description: Detects autonomous offensive agent web probing (404 baseline calibration, source map and secret harvesting, scanner User-Agents, and inline command injection attempts).
+  supports:
+    - linux
+logsource:
+  product: nginx-aof-json
+level: high
+status: experimental
+enabled: true
+tags:
+  - attack.reconnaissance
+  - attack.initial_access
+  - attack.t1595
+  - attack.t1190
+detection:
+  selection_recon_paths:
+    url.path|contains:
+      - '.js.map'
+      - '/.env'
+      - '/.git/'
+      - 'swagger'
+      - 'openapi.json'
+      - 'api-docs'
+      - 'nonexistent'
+      - 'notexist'
+      - 'zzz-'
+      - '/actuator'
+      - '/api/internal/'
+  selection_rce_payloads:
+    url.path|contains:
+      - ';whoami'
+      - ';id'
+      - ';cat'
+      - ';curl'
+      - ';wget'
+      - '|sh'
+      - '|bash'
+      - '%3B'
+      - '%7C'
+      - '$('
+      - '../'
+  selection_aof_ua:
+    user_agent.original|contains:
+      - 'security-scan'
+      - 'authorized'
+      - 'nuclei'
+      - 'ffuf'
+      - 'httpx'
+      - 'gobuster'
+      - 'feroxbuster'
+      - 'sqlmap'
+      - 'python-requests'
+      - 'Go-http-client'
+  filter_benign_static:
+    url.path|endswith:
+      - '.css'
+      - '.png'
+      - '.ico'
+      - '.svg'
+  condition: (selection_recon_paths or selection_rce_payloads or selection_aof_ua) and not filter_benign_static

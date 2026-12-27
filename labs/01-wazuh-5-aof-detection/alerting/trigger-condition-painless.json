@@ -1,0 +1,10 @@
+{
+  "buckets_path": {
+    "distinct_rules": "distinct_rules"
+  },
+  "parent_bucket_path": "by_agent",
+  "script": {
+    "source": "params.distinct_rules >= 3",
+    "lang": "painless"
+  }
+}

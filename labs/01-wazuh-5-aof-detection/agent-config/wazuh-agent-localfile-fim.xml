@@ -1,0 +1,15 @@
+<ossec_config>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/nginx/access_json.log</location>
+  </localfile>
+
+  <localfile>
+    <log_format>audit</log_format>
+    <location>/var/log/audit/audit.log</location>
+  </localfile>
+
+  <syscheck>
+    <directories check_all="yes" realtime="yes" report_changes="yes">/var/www/html</directories>
+  </syscheck>
+</ossec_config>

@@ -1,0 +1,41 @@
+{
+  "size": 0,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "range": {
+            "@timestamp": {
+              "gte": "now-5m",
+              "lte": "now"
+            }
+          }
+        },
+        {
+          "terms": {
+            "wazuh.rule.title": [
+              "AOF Web Reconnaissance, Secret Harvesting and Inline RCE Attempt",
+              "AOF Post-Exploitation Shell, LOLBin or Encoded Execution by Web User",
+              "Potential AOF WebShell or Malicious Script Drop in Web Root"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "aggregations": {
+    "by_agent": {
+      "terms": {
+        "field": "wazuh.agent.name",
+        "size": 50
+      },
+      "aggregations": {
+        "distinct_rules": {
+          "cardinality": {
+            "field": "wazuh.rule.title"
+          }
+        }
+      }
+    }
+  }
+}

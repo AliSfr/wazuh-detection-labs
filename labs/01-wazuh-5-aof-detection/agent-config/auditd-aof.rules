@@ -1,0 +1,3 @@
+# Log all 64-bit and 32-bit process executions for AOF post-exploitation visibility
+-a always,exit -F arch=b64 -S execve -k aof_exec
+-a always,exit -F arch=b32 -S execve -k aof_exec
