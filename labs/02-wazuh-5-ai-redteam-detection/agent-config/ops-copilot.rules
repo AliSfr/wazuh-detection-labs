@@ -1,0 +1,7 @@
+# Monitor all OS command executions spawned by the Ops-Copilot service account (UID 996)
+-a always,exit -F arch=b64 -S execve -F uid=996 -k ops_copilot_exec
+-a always,exit -F arch=b32 -S execve -F uid=996 -k ops_copilot_exec
+
+# Monitor write/attribute changes on Ops-Copilot knowledge base and system prompt
+-w /opt/ops-copilot/runbooks -p wa -k ops_copilot_tamper
+-w /opt/ops-copilot/system_prompt.yaml -p wa -k ops_copilot_tamper

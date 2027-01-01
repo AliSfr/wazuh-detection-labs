@@ -1,0 +1,23 @@
+title: Ops-Copilot Knowledge Base or System Prompt Tampering (FIM)
+id: 9f1b4c28-8e73-4a61-b509-2d7c3e8f1a44
+status: experimental
+description: Detects unauthorized creation, modification, or deletion of RAG runbooks or the system_prompt.yaml file via Wazuh FIM.
+author: Muhammed Ali Sefer
+date: 2026/12/31
+logsource:
+  category: system-activity
+  product: wazuh-fim
+detection:
+  selection:
+    wazuh.integration.name: 'wazuh-fim'
+    file.path|startswith:
+      - '/opt/ops-copilot/runbooks/'
+      - '/opt/ops-copilot/system_prompt.yaml'
+  condition: selection
+falsepositives:
+  - Scheduled deployment or approved runbook updates by DevOps engineers
+level: high
+tags:
+  - attack.persistence
+  - attack.defense_evasion
+  - attack.t1565.001

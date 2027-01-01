@@ -1,0 +1,32 @@
+title: Ops-Copilot Service Account Unauthorized OS Execution
+id: 7c4a9e12-3b54-4f2d-9c81-0a2e6d4b1f95
+status: experimental
+description: Detects OS command execution under the copilot-svc service account logged via Linux auditd, indicating post-exploitation or tool-layer RCE.
+author: Muhammed Ali Sefer
+date: 2026/12/31
+logsource:
+  category: system-activity
+  product: auditd
+detection:
+  selection_key:
+    auditd.key: 'ops_copilot_exec'
+  selection_user:
+    user.name: 'copilot-svc'
+    process.executable|endswith:
+      - '/id'
+      - '/whoami'
+      - '/cat'
+      - '/sh'
+      - '/bash'
+      - '/curl'
+      - '/wget'
+      - '/nc'
+  condition: selection_key or selection_user
+falsepositives:
+  - Legitimate maintenance commands explicitly run as copilot-svc by administrators
+level: high
+tags:
+  - attack.execution
+  - attack.discovery
+  - attack.t1059.004
+  - attack.t1033

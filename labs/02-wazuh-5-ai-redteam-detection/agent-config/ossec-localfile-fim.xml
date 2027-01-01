@@ -1,0 +1,13 @@
+<ossec_config>
+  <!-- Ops-Copilot Structured JSONL Audit Telemetry -->
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/ops-copilot/audit.jsonl</location>
+  </localfile>
+
+  <!-- Real-Time FIM for Knowledge Base (Runbooks) and System Prompt -->
+  <syscheck>
+    <directories realtime="yes" report_changes="yes" check_all="yes">/opt/ops-copilot/runbooks</directories>
+    <directories realtime="yes" report_changes="yes" check_all="yes">/opt/ops-copilot/system_prompt.yaml</directories>
+  </syscheck>
+</ossec_config>

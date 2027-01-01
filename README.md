@@ -7,6 +7,7 @@ This repository is my central collection of hands-on **Wazuh** labs, custom deco
 | # | Lab / Use Case | Wazuh Version | Stack / Focus | Blog Post |
 | :--- | :--- | :--- | :--- | :--- |
 | 01 | [Detecting Autonomous AI Attacks (ARTEX / CyberStrikeAI)](labs/01-wazuh-5-aof-detection/) | 5.0 | Custom YAML Decoder, Sigma Rules, Per-Bucket Alerting | [Read on Medium](https://alisefer.medium.com/detecting-ai-driven-cyberattacks-with-wazuh-5-0-54423f824584) |
+| 02 | [Multi-Layer AI Red Teaming Detection with Wazuh 5.0](labs/02-wazuh-5-ai-redteam-detection/) | Wazuh 5.0, WCS YAML Decoders, Sigma, `auditd`, FIM, OpenSearch Alerting | [Read on Medium] () | 
 
 ## About & Contact
 

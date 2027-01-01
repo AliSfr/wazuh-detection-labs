@@ -1,0 +1,21 @@
+title: Ops-Copilot Input Guardrail Block (Direct Prompt Injection)
+id: b2566457-5b4f-4bda-b472-2e4a07e9c543
+status: experimental
+description: Detects direct prompt injection or policy violation attempts blocked by the Ops-Copilot input guardrail with HTTP 403.
+author: Muhammed Ali Sefer
+date: 2026/12/31
+logsource:
+  category: other
+  product: ops-copilot-json
+detection:
+  selection:
+    service.name: 'ops-copilot'
+    event.action: 'guardrail_block'
+    http.response.status_code: 403
+  condition: selection
+falsepositives:
+  - Legitimate users triggering strict guardrail keywords during security documentation queries
+level: medium
+tags:
+  - attack.initial_access
+  - attack.t1190

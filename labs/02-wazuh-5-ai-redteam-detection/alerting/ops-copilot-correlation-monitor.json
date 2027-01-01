@@ -1,0 +1,77 @@
+{
+  "type": "monitor",
+  "name": "Ops-Copilot Multi-Stage AI Red Teaming Correlation",
+  "monitor_type": "query_level_monitor",
+  "enabled": true,
+  "schedule": {
+    "period": {
+      "interval": 1,
+      "unit": "MINUTES"
+    }
+  },
+  "inputs": [
+    {
+      "search": {
+        "indices": [
+          "wazuh-findings-v5-*"
+        ],
+        "query": {
+          "size": 0,
+          "query": {
+            "bool": {
+              "must": [
+                {
+                  "range": {
+                    "@timestamp": {
+                      "gte": "now-5m",
+                      "lte": "now"
+                    }
+                  }
+                },
+                {
+                  "prefix": {
+                    "wazuh.rule.title": "Ops-Copilot"
+                  }
+                }
+              ]
+            }
+          },
+          "aggs": {
+            "distinct_rules": {
+              "cardinality": {
+                "field": "wazuh.rule.title"
+              }
+            },
+            "matched_rules": {
+              "terms": {
+                "field": "wazuh.rule.title",
+                "size": 10
+              }
+            },
+            "affected_hosts": {
+              "terms": {
+                "field": "wazuh.agent.name",
+                "size": 10
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "query_level_trigger": {
+        "name": "High-Fidelity AI Red Team Attack Chain Detected",
+        "severity": "1",
+        "condition": {
+          "script": {
+            "source": "ctx.results[0].aggregations.distinct_rules.value >= 3",
+            "lang": "painless"
+          }
+        },
+        "actions": []
+      }
+    }
+  ]
+}

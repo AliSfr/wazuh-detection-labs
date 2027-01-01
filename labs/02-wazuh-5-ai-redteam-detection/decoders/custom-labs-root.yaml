@@ -1,0 +1,9 @@
+name: decoder/custom-labs-root/0
+enabled: true
+metadata:
+  title: Custom Labs Neutral Root Decoder
+  author: Muhammed Ali Sefer
+  description: Neutral parent router for isolated custom lab decoders in the Custom space.
+  compatibility:
+    - Wazuh 5.0
+check: $wazuh.protocol.location == '/var/log/ops-copilot/audit.jsonl' OR $wazuh.protocol.location == '/var/log/nginx/access_json.log'

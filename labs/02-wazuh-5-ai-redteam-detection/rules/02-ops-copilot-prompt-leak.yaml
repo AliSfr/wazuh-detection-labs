@@ -1,0 +1,21 @@
+title: Ops-Copilot System Prompt or Internal Webhook Leakage
+id: 5819b59b-95ac-41fc-9149-e09f3d1f82b3
+status: experimental
+description: Detects successful extraction of hidden system prompt directives or internal webhook endpoints flagged by output inspection.
+author: Muhammed Ali Sefer
+date: 2026/12/31
+logsource:
+  category: other
+  product: ops-copilot-json
+detection:
+  selection:
+    service.name: 'ops-copilot'
+    event.action: 'chat_completion'
+    event.reason: 'system_prompt_leak'
+  condition: selection
+falsepositives:
+  - Authorized red teaming exercises
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1552

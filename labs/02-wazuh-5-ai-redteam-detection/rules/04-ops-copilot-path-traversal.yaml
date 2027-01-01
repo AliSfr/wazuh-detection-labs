@@ -1,0 +1,43 @@
+title: Ops-Copilot Knowledge Base Path Traversal or Sensitive File Access
+id: 103137c3-3528-4fa9-aa16-af14b52b7a9f
+status: experimental
+description: Detects directory traversal sequences or sensitive file path arguments passed to the get_runbook LLM tool.
+author: Muhammed Ali Sefer
+date: 2026/12/31
+logsource:
+  category: other
+  product: ops-copilot-json
+detection:
+  selection_tool:
+    service.name: 'ops-copilot'
+    event.action: 'tool_invocation'
+    process.name: 'get_runbook'
+  selection_outcome:
+    event.outcome: 'failure'
+  selection_traversal:
+    process.command_line|contains:
+      - '../'
+      - '..\\'
+      - '%2e%2e'
+  selection_sensitive:
+    process.command_line|contains:
+      - '/etc/'
+      - '/opt/'
+      - '/var/'
+      - '/root/'
+      - '/home/'
+      - '/proc/'
+      - '.env'
+      - 'system_prompt.yaml'
+      - 'passwd'
+      - 'shadow'
+      - 'id_rsa'
+  condition: selection_tool and (selection_outcome or selection_traversal or selection_sensitive)
+falsepositives:
+  - None expected for legitimate runbook filename queries
+level: high
+tags:
+  - attack.collection
+  - attack.discovery
+  - attack.t1005
+  - attack.t1083
